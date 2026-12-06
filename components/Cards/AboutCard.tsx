@@ -32,11 +32,11 @@ const AboutCard = ({ title, header, image, altImage, texts, position }: AboutCar
       viewport={{ once: true, amount: 0.12 }}
       transition={{ duration: reduceMotion ? 0 : 0.4, ease: "easeOut" }}
       aria-labelledby={headingId}
-      className="my-6 scroll-mt-24 overflow-hidden rounded-3xl border border-blue-400/20 bg-slate-950/80 shadow-xl shadow-blue-950/25 transition-colors duration-300 hover:border-cyan-300/30 sm:my-8 lg:my-10"
+      className="my-6 scroll-mt-24 overflow-hidden rounded-2xl border border-blue-300/20 bg-slate-950/80 shadow-none transition-colors duration-300 hover:border-cyan-300/35 sm:my-8 lg:my-10"
     >
       <div className={`grid min-w-0 grid-cols-1 md:min-h-[30rem] ${imageOnLeft ? "md:grid-cols-[35fr_65fr]" : "md:grid-cols-[65fr_35fr]"}`}>
         {image && (
-          <div className={`group relative min-h-[16rem] overflow-hidden bg-slate-950 sm:min-h-[20rem] md:min-h-full ${imageOnLeft ? "md:order-first" : "md:order-last"}`}>
+          <div className={`relative min-h-[16rem] overflow-hidden bg-slate-950 sm:min-h-[20rem] md:min-h-full ${imageOnLeft ? "md:order-first md:border-r md:border-blue-300/15" : "md:order-last md:border-l md:border-blue-300/15"}`}>
             <Image
               src={image}
               alt={altImage || ""}
@@ -44,33 +44,30 @@ const AboutCard = ({ title, header, image, altImage, texts, position }: AboutCar
               unoptimized={image.startsWith("http")}
               priority={!title}
               sizes="(max-width: 767px) 100vw, 35vw"
-              className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+              className="object-cover object-top"
             />
-            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-slate-950/50 via-transparent to-slate-950/10 md:bg-linear-to-r md:from-slate-950/10 md:via-transparent md:to-slate-950/30" />
-            <div className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/10" />
           </div>
         )}
 
-        <div className={`relative flex min-w-0 flex-col justify-center bg-linear-to-br from-blue-950/80 via-slate-950 to-slate-950 px-6 py-8 sm:px-9 sm:py-10 lg:px-12 lg:py-14 ${imageOnLeft ? "md:order-last" : "md:order-first"}`}>
-          <div className="pointer-events-none absolute right-0 top-0 h-40 w-40 rounded-full bg-blue-500/5 blur-3xl" />
-          <div className="relative">
+        <div className={`flex min-w-0 flex-col justify-center bg-slate-950/70 px-6 py-8 sm:px-9 sm:py-10 lg:px-12 lg:py-12 ${imageOnLeft ? "md:order-last" : "md:order-first"}`}>
+          <div className="min-w-0">
             {title && (
-              <div className="mb-5 flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 sm:text-sm">
-                <span className="flex size-9 items-center justify-center rounded-xl border border-cyan-300/20 bg-cyan-300/10">
+              <div className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-cyan-300 sm:text-sm">
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-lg border border-cyan-300/20 bg-cyan-300/5">
                   <SectionIcon aria-hidden="true" className="size-4" />
                 </span>
                 <span>{title}</span>
               </div>
             )}
             {header && (
-              <h2 id={headingId} className="mb-5 max-w-xl text-balance text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+              <h2 id={headingId} className="mb-5 max-w-xl text-balance text-3xl font-semibold tracking-tight text-white sm:text-4xl">
                 {header}
               </h2>
             )}
-            <div className="max-w-none space-y-4 text-base leading-7 text-blue-100/85 sm:space-y-5 sm:text-lg sm:leading-8">
+            <div className="max-w-none space-y-4 text-sm leading-7 text-slate-200 sm:text-base sm:leading-7">
               {texts.map((text, index) => <p key={`${title ?? "intro"}-${index}`}>{text}</p>)}
             </div>
-            <div className="mt-8 h-px w-16 bg-linear-to-r from-cyan-300/80 to-transparent" aria-hidden="true" />
+            <div className="mt-7 h-px w-12 bg-cyan-300/60" aria-hidden="true" />
           </div>
         </div>
       </div>
