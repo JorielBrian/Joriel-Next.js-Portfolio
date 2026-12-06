@@ -1,100 +1,90 @@
-import Image from "next/image";
+'use client';
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
-import { motion } from 'motion/react';
+import { motion } from "motion/react";
 import { getContentBlock } from "@/app/lib/api";
 import { useLoading } from "@/app/lib/loading-context";
 import SectionSkeleton from "@/components/SectionSkeleton";
 
 const SummaryCard = () => {
-    const [ABOUT, setABOUT] = useState<string[]>([]);
-    const [loading, setLoading] = useState(true);
+  const [about, setAbout] = useState<string[]>([]);
+  const [loading, setLoading] = useState(true);
+  const { register, unregister } = useLoading();
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1,
-                delayChildren: 0.2
-            }
-        }
-    };
+  useEffect(() => {
+    const key = "summary-about";
+    register(key);
+    getContentBlock("ABOUT")
+      .then((block) => setAbout(block.paragraphs))
+      .catch(() => setAbout([]))
+      .finally(() => {
+        unregister(key);
+        setLoading(false);
+      });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.6 }
-        }
-    };
-    const { register, unregister } = useLoading();
-
-    useEffect(() => {
-        const key = "summary-about";
-        register(key);
-        getContentBlock("ABOUT")
-            .then((block) => setABOUT(block.paragraphs))
-            .catch(() => {})
-            .finally(() => { unregister(key); setLoading(false); });
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
-
-    return (
-        <div className="content-center">
-            {/* Profile Image */}
-            <motion.div 
-                initial={{scale: 0.8, opacity:0}} 
-                whileInView={{scale: 1, opacity:1}} 
-                transition={{ease:"easeOut", duration:0.4}}
-                className="float-start shrink-0 m-4 w-full md:w-fit lg:w-full"
-            >
-                <div className="relative place-self-center lg:mx-0 w-60 h-60 lg:w-70 lg:h-70 xl:w-90 xl:h-90 2xl:w-94 2xl:h-94">
-                    {/* Decorative gradient circle */}
-                    <div className="absolute inset-0 bg-linear-to-br from-blue-500/20 to-purple-500/20 rounded-full blur-2xl"></div>
-                    <Image
-                        width={340}
-                        height={340}
-                        src="/Profile Picture.png" 
-                        alt="My Image" 
-                        className="relative w-full h-full rounded-full object-cover border-4 border-blue-500/50 shadow-2xl"
-                    />
-                </div>
-            </motion.div>
-            {/* Content */}
-            <motion.div 
-                className="flex-1 text-white font-sans"
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-100px" }}
-            >
-                <motion.div variants={itemVariants}>
-                    <h1 className="text-2xl sm:text-3xl xl:text-4xl font-bold mb-2">
-                        {"Hi, I'm Joriel Brian"}
-                    </h1>
-                </motion.div>
-
-                <motion.div variants={itemVariants}>
-                    {loading ? <SectionSkeleton variant="text" count={3} /> : ABOUT.map((about, index) => (
-                        <motion.div
-                            key={index}
-                            variants={itemVariants}
-                            className="mb-5"
-                        >
-                            <p className="text-gray-300 leading-relaxed text-base lg:text-lg">
-                                {about}
-                            </p>
-                            {index < ABOUT.length - 1 && (
-                                <div className="h-px bg-linear-to-r from-blue-500/30 via-purple-500/30 to-transparent my-5"></div>
-                            )}
-                        </motion.div>
-                    ))}
-                </motion.div>
-            </motion.div>
+  return (
+    <div className="grid items-center gap-8 lg:grid-cols-[minmax(260px,0.85fr)_minmax(0,1.35fr)] lg:gap-12">
+      <motion.div
+        initial={{ opacity: 0, y: 18, scale: 0.97 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className="relative mx-auto w-full max-w-sm"
+      >
+        <div className="absolute -inset-3 rounded-[2rem] bg-linear-to-br from-cyan-400/25 via-blue-500/15 to-violet-500/25 blur-2xl" />
+        <div className="absolute -left-3 top-8 h-4/5 w-full rounded-[2rem] border border-cyan-300/25 bg-blue-500/10" />
+        <div className="absolute -right-3 -top-3 h-4/5 w-full rounded-[2rem] border border-blue-300/20 bg-violet-500/10" />
+        <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-cyan-200/40 bg-slate-900 shadow-2xl">
+          <Image
+            src="/Profile Picture.png"
+            alt="Portrait of Joriel Brian"
+            width={600}
+            height={600}
+            priority={false}
+            className="h-full w-full object-cover"
+            sizes="(max-width: 1024px) 80vw, 380px"
+          />
         </div>
-  )
-}
+      </motion.div>
 
-export default SummaryCard
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.5, delay: 0.08, ease: "easeOut" }}
+        className="min-w-0 text-white"
+      >
+        <p className="mb-3 text-sm font-semibold uppercase tracking-[0.22em] text-cyan-300">
+          About me
+        </p>
+        <h3 className="text-3xl font-bold tracking-tight sm:text-4xl xl:text-5xl">
+          Hi, I&apos;m <span className="bg-linear-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">Joriel Brian</span>
+        </h3>
+        <p className="mt-3 text-lg font-medium text-slate-200 sm:text-xl">
+          Full Stack Developer
+        </p>
+
+        <div className="mt-6 space-y-4">
+          {loading ? (
+            <SectionSkeleton variant="text" count={3} />
+          ) : about.length > 0 ? (
+            about.map((paragraph, index) => (
+              <p key={index} className="text-base leading-8 text-slate-300 sm:text-lg">
+                {paragraph}
+              </p>
+            ))
+          ) : (
+            <p className="text-base leading-8 text-slate-400 sm:text-lg">
+              Welcome to my portfolio. Explore my work and the technologies I use.
+            </p>
+          )}
+        </div>
+      </motion.div>
+    </div>
+  );
+};
+
+export default SummaryCard;

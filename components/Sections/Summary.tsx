@@ -8,13 +8,27 @@ import SectionHeading from "@/components/Sections/SectionHeading";
 const Summary = () => (
   <section id="about" className="py-12 sm:py-16 lg:py-20">
     <SectionHeading
-      eyebrow="A little about me"
-      title="Building useful things with code"
+      eyebrow="About me"
+      title="A little about me"
     />
-    <div className="grid grid-cols-1 items-center gap-6 rounded-3xl border border-white/10 bg-slate-950/30 p-4 sm:gap-8 sm:p-6 lg:grid-cols-2 lg:p-8">
+
+    <div className="overflow-hidden rounded-3xl border border-cyan-300/15 bg-slate-950/50 p-5 shadow-[0_24px_80px_-40px_rgba(34,211,238,0.25)] sm:p-8 lg:p-10">
       <SummaryCard />
-      <SummarySkillsCard />
-      <div className="flex justify-center lg:col-span-2">
+
+      <div className="mt-14 border-t border-white/10 pt-10 sm:mt-16 sm:pt-12">
+        <div className="mb-8 text-center">
+          <h3 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">
+            My Skills
+          </h3>
+          <p className="mt-2 text-sm text-slate-300 sm:text-base">
+            Technologies I work with
+          </p>
+          <div className="mx-auto mt-4 h-px w-24 bg-linear-to-r from-transparent via-cyan-400 to-transparent" />
+        </div>
+        <SummarySkillsCard />
+      </div>
+
+      <div className="mt-10 flex justify-center">
         <Link
           href="/about"
           className="inline-flex min-h-11 items-center justify-center rounded-full border border-cyan-300/40 px-6 py-3 text-sm font-semibold text-cyan-100 transition hover:border-cyan-200 hover:bg-cyan-300/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200"
