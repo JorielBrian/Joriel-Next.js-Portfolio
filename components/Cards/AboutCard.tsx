@@ -28,13 +28,14 @@ const AboutCard = ({ title, header, image, altImage, texts, position, layout }: 
   const variant = layout ?? (header ? "intro" : title === "My Story" ? "story" : title === "My Goal" ? "goal" : "outside");
   const headingId = title ? `about-${title.toLowerCase().replaceAll(" ", "-")}` : "about-intro-heading";
   const paragraphs = texts.map((text, index) => <p key={`${title ?? "intro"}-${index}`}>{text}</p>);
+  const imageOnLeft = position === "left";
 
   const eyebrow = title ? (
     <div className="mb-5 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-cyan-300 sm:text-sm">
       <span className="flex size-9 shrink-0 items-center justify-center rounded-xl border border-cyan-300/25 bg-cyan-300/[0.07]">
         <SectionIcon aria-hidden="true" className="size-4" />
       </span>
-      <span>{title}</span>
+      <h2 id={headingId} className="font-semibold">{title}</h2>
     </div>
   ) : null;
 
@@ -48,15 +49,7 @@ const AboutCard = ({ title, header, image, altImage, texts, position, layout }: 
 
   const photo = image ? (
     <div className="relative overflow-hidden bg-slate-900">
-      <Image
-        src={image}
-        alt={altImage || ""}
-        fill
-        unoptimized={image.startsWith("http")}
-        priority={variant === "intro"}
-        sizes="(max-width: 767px) 100vw, 40vw"
-        className="object-cover object-top"
-      />
+      <Image src={image} alt={altImage || ""} fill unoptimized={image.startsWith("http")} priority={variant === "intro"} sizes="(max-width: 767px) 100vw, 40vw" className="object-cover object-top" />
     </div>
   ) : null;
 
@@ -88,9 +81,7 @@ const AboutCard = ({ title, header, image, altImage, texts, position, layout }: 
           )}
           <div className="px-6 py-8 sm:px-9 sm:py-10 lg:px-12 lg:py-12">
             {eyebrow}
-            <div id={headingId} className="grid grid-cols-1 gap-x-12 gap-y-4 text-sm leading-7 text-slate-200 sm:text-base sm:leading-7 md:grid-cols-2">
-              {paragraphs}
-            </div>
+            <div className="grid grid-cols-1 gap-x-12 gap-y-4 text-sm leading-7 text-slate-200 sm:text-base sm:leading-7 md:grid-cols-2">{paragraphs}</div>
             <div className="mt-8 h-px w-full bg-gradient-to-r from-cyan-300/60 via-blue-300/20 to-transparent" />
           </div>
         </div>
@@ -98,13 +89,7 @@ const AboutCard = ({ title, header, image, altImage, texts, position, layout }: 
 
       {variant === "goal" && (
         <div className="grid min-w-0 grid-cols-1 md:grid-cols-[minmax(0,0.72fr)_minmax(0,1.28fr)]">
-          {image && (
-            <div className="relative min-h-[18rem] bg-slate-950 p-5 sm:min-h-[22rem] md:min-h-full md:p-8">
-              <div className="relative h-full min-h-[17rem] overflow-hidden rounded-2xl border border-blue-200/15">
-                <Image src={image} alt={altImage || ""} fill unoptimized={image.startsWith("http")} sizes="(max-width: 767px) 100vw, 32vw" className="object-cover object-top" />
-              </div>
-            </div>
-          )}
+          {image && <div className="relative min-h-[18rem] bg-slate-950 p-5 sm:min-h-[22rem] md:min-h-full md:p-8"><div className="relative h-full min-h-[17rem] overflow-hidden rounded-2xl border border-blue-200/15"><Image src={image} alt={altImage || ""} fill unoptimized={image.startsWith("http")} sizes="(max-width: 767px) 100vw, 32vw" className="object-cover object-top" /></div></div>}
           <div className="flex min-w-0 items-center px-6 py-8 sm:px-9 sm:py-10 lg:px-12 lg:py-12">
             <div className="w-full">{copy}<div className="mt-8 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.18em] text-blue-200/55"><span className="h-px w-9 bg-cyan-300/60" />Looking ahead</div></div>
           </div>
@@ -112,9 +97,10 @@ const AboutCard = ({ title, header, image, altImage, texts, position, layout }: 
       )}
 
       {variant === "outside" && (
-        <div className="grid min-w-0 grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+        <div className={`grid min-w-0 grid-cols-1 ${imageOnLeft ? "md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]" : "md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]"}`}>
+          {imageOnLeft && image && <div className="relative min-h-[17rem] border-b border-blue-200/15 bg-slate-950 md:min-h-[28rem] md:border-b-0 md:border-r">{photo}</div>}
           <div className="flex min-w-0 items-center px-6 py-8 sm:px-9 sm:py-10 lg:px-12 lg:py-12">{copy}</div>
-          {image && <div className="relative min-h-[17rem] border-t border-blue-200/15 bg-slate-950 md:min-h-[28rem] md:border-l md:border-t-0">{photo}</div>}
+          {!imageOnLeft && image && <div className="relative min-h-[17rem] border-t border-blue-200/15 bg-slate-950 md:min-h-[28rem] md:border-l md:border-t-0">{photo}</div>}
         </div>
       )}
     </motion.section>
