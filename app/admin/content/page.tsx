@@ -58,6 +58,11 @@ export default function ContentAdmin() {
   const [uploadingResume, setUploadingResume] = useState(false);
   const [resumeError, setResumeError] = useState<string | null>(null);
   const [resumeSuccess, setResumeSuccess] = useState(false);
+  const [contactEmail, setContactEmail] = useState("");
+  const [contactPhone, setContactPhone] = useState("");
+  const [savingContacts, setSavingContacts] = useState(false);
+  const [contactsSaved, setContactsSaved] = useState(false);
+  const [contactsError, setContactsError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -75,6 +80,9 @@ export default function ContentAdmin() {
           map[key] = found ? found.paragraphs.join(joiner) : "";
         }
         setBlocks(map);
+        const contacts = data.find((block) => block.key === "CONTACT_INFO");
+        setContactEmail(contacts?.paragraphs[0] ?? "");
+        setContactPhone(contacts?.paragraphs[1] ?? "");
       })
       .catch((e) => setError(e.message))
       .finally(() => setLoading(false));
@@ -120,6 +128,21 @@ export default function ContentAdmin() {
       setError(err instanceof Error ? err.message : "Save failed");
     } finally {
       setSaving(null);
+    }
+  };
+
+  const handleSaveContacts = async () => {
+    setSavingContacts(true);
+    setContactsError(null);
+    setContactsSaved(false);
+    try {
+      await updateContentBlock("CONTACT_INFO", [contactEmail.trim(), contactPhone.trim()]);
+      setContactsSaved(true);
+      setTimeout(() => setContactsSaved(false), 2500);
+    } catch (err) {
+      setContactsError(err instanceof Error ? err.message : "Could not save contact information.");
+    } finally {
+      setSavingContacts(false);
     }
   };
 
@@ -318,6 +341,30 @@ export default function ContentAdmin() {
           </button>
         </form>
       </div>
+
+      <section className="space-y-4 rounded-2xl border border-blue-800/50 bg-blue-950/25 p-4 sm:p-6">
+        <div>
+          <h2 className="font-semibold text-white">Contact Information</h2>
+          <p className="mt-1 text-xs text-blue-300/60">Update the email address and phone number displayed throughout your portfolio.</p>
+        </div>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <div className="space-y-2">
+            <label htmlFor="contact-email" className="text-sm font-medium text-blue-100">Email address</label>
+            <input id="contact-email" type="email" autoComplete="email" value={contactEmail} onChange={(event) => setContactEmail(event.target.value)} placeholder="you@example.com" className="w-full rounded-xl border border-blue-800/50 bg-slate-950/40 px-3 py-3 text-sm text-blue-50 outline-none transition placeholder:text-blue-300/40 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15" />
+          </div>
+          <div className="space-y-2">
+            <label htmlFor="contact-phone" className="text-sm font-medium text-blue-100">Phone number</label>
+            <input id="contact-phone" type="tel" autoComplete="tel" value={contactPhone} onChange={(event) => setContactPhone(event.target.value)} placeholder="+63 9XX XXX XXXX" className="w-full rounded-xl border border-blue-800/50 bg-slate-950/40 px-3 py-3 text-sm text-blue-50 outline-none transition placeholder:text-blue-300/40 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/15" />
+          </div>
+        </div>
+        {contactsError && <p role="alert" className="rounded-xl border border-red-800/40 bg-red-950/30 px-4 py-2 text-sm text-red-300">{contactsError}</p>}
+        <div className="flex items-center gap-3">
+          <button onClick={() => void handleSaveContacts()} disabled={savingContacts} className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:cursor-not-allowed disabled:opacity-50">
+            <Save size={14} /> {savingContacts ? "Saving..." : "Save Contact Information"}
+          </button>
+          {contactsSaved && <span className="flex items-center gap-1 text-sm text-green-400"><Check size={14} /> Saved</span>}
+        </div>
+      </section>
     </div>
   );
 }
