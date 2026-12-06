@@ -71,16 +71,12 @@ const resumeViewUrl = getResumeViewUrl();
 const resumeDownloadUrl = getResumeDownloadUrl();
 
 const contactInfo = [
-{
-icon: <FiMail />,
-text: contactEmail,
-href: `mailto:${contactEmail}`
-},
-{
-icon: <FiPhone />,
-text: contactPhone,
-href: `tel:${contactPhone.replace(/[^+\d]/g, "")}`
-}
+    ...(contactEmail.trim()
+        ? [{ icon: <FiMail />, text: contactEmail, href: `mailto:${contactEmail}` }]
+        : []),
+    ...(contactPhone.trim()
+        ? [{ icon: <FiPhone />, text: contactPhone, href: `tel:${contactPhone.replace(/[^+\d]/g, "")}` }]
+        : [])
 ];
 
 const cvLinks = [
