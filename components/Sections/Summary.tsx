@@ -38,6 +38,7 @@ const Summary = () => (
         </Link>
       </div>
     </div>
+  </div>
   </section>
 );
 
