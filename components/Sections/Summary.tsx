@@ -7,12 +7,13 @@ import SectionHeading from "@/components/Sections/SectionHeading";
 
 const Summary = () => (
   <section id="about" className="py-12 sm:py-16 lg:py-20">
-    <SectionHeading
-      eyebrow="About me"
-      title="A little about me"
-    />
+    <div className="mx-auto w-full max-w-[88rem] px-2 sm:px-4">
+      <SectionHeading
+        eyebrow="About me"
+        title="A little about me"
+      />
 
-    <div className="overflow-hidden rounded-3xl border border-cyan-300/15 bg-slate-950/50 p-5 shadow-[0_24px_80px_-40px_rgba(34,211,238,0.25)] sm:p-8 lg:p-10">
+      <div className="overflow-hidden rounded-3xl border border-cyan-300/15 bg-slate-950/50 p-5 shadow-[0_24px_80px_-40px_rgba(34,211,238,0.25)] sm:p-8 lg:p-10">
       <SummaryCard />
 
       <div className="mt-14 border-t border-white/10 pt-10 sm:mt-16 sm:pt-12">
