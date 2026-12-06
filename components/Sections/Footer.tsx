@@ -56,8 +56,8 @@ const ChatGPTLogo = () => (
 );
 
 const Footer = () => {
-const [contactEmail, setContactEmail] = useState("jorielsudario@gmail.com");
-const [contactPhone, setContactPhone] = useState("+63 955 224 2970");
+const [contactEmail, setContactEmail] = useState("");
+const [contactPhone, setContactPhone] = useState("");
 
 useEffect(() => {
     getAllContent().then((blocks) => {
@@ -155,6 +155,7 @@ return (
     >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+{contactInfo.length > 0 && (
                 <motion.section
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -179,6 +180,7 @@ return (
                         ))}
                     </div>
                 </motion.section>
+            )}
 
                 <motion.section
                     initial={{ opacity: 0, y: 20 }}
