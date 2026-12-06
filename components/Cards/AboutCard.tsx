@@ -47,8 +47,9 @@ const AboutCard = ({ title, header, image, altImage, texts, position, layout }: 
     </div>
   );
 
+  // The parent layout owns the image dimensions; fill this entire positioned layer.
   const photo = image ? (
-    <div className="relative overflow-hidden bg-slate-900">
+    <div className="absolute inset-0 overflow-hidden bg-slate-900">
       <Image src={image} alt={altImage || ""} fill unoptimized={image.startsWith("http")} priority={variant === "intro"} sizes="(max-width: 767px) 100vw, 40vw" className="object-cover object-top" />
     </div>
   ) : null;
