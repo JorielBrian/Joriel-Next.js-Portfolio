@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from "motion/react";
+import { useEffect, useState } from "react";
 import {
 FiMail,
 FiPhone,
@@ -32,7 +33,7 @@ SiGit,
 SiGithub,
 SiPnpm
 } from "react-icons/si";
-import { getResumeDownloadUrl, getResumeViewUrl } from "@/app/lib/api";
+import { getAllContent, getResumeDownloadUrl, getResumeViewUrl } from "@/app/lib/api";
 
 const ClaudeLogo = () => (
     <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-5 w-5">
@@ -55,19 +56,30 @@ const ChatGPTLogo = () => (
 );
 
 const Footer = () => {
+const [contactEmail, setContactEmail] = useState("jorielsudario@gmail.com");
+const [contactPhone, setContactPhone] = useState("+63 955 224 2970");
+
+useEffect(() => {
+    getAllContent().then((blocks) => {
+        const contacts = blocks.find((block) => block.key === "CONTACT_INFO");
+        if (contacts?.paragraphs[0]) setContactEmail(contacts.paragraphs[0]);
+        if (contacts?.paragraphs[1]) setContactPhone(contacts.paragraphs[1]);
+    }).catch(() => {});
+}, []);
+
 const resumeViewUrl = getResumeViewUrl();
 const resumeDownloadUrl = getResumeDownloadUrl();
 
 const contactInfo = [
 {
 icon: <FiMail />,
-text: "jorielsudario@gmail.com",
-href: "mailto:jorielsudario@gmail.com"
+text: contactEmail,
+href: `mailto:${contactEmail}`
 },
 {
 icon: <FiPhone />,
-text: "+63 955 224 2970",
-href: "tel:+639552242970"
+text: contactPhone,
+href: `tel:${contactPhone.replace(/[^+\d]/g, "")}`
 }
 ];
 
