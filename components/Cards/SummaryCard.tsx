@@ -34,10 +34,10 @@ const SummaryCard = () => {
         transition={{ duration: 0.5, ease: "easeOut" }}
         className="relative mx-auto w-full max-w-sm"
       >
-        <div className="absolute -inset-3 rounded-[2rem] bg-linear-to-br from-cyan-400/25 via-blue-500/15 to-violet-500/25 blur-2xl" />
-        <div className="absolute -left-3 top-8 h-4/5 w-full rounded-[2rem] border border-cyan-300/25 bg-blue-500/10" />
-        <div className="absolute -right-3 -top-3 h-4/5 w-full rounded-[2rem] border border-blue-300/20 bg-violet-500/10" />
-        <div className="relative aspect-square overflow-hidden rounded-[2rem] border border-cyan-200/40 bg-slate-900 shadow-2xl">
+        <div className="absolute -inset-3 rounded-4xl bg-linear-to-br from-cyan-400/25 via-blue-500/15 to-violet-500/25 blur-2xl" />
+        <div className="absolute -left-3 top-8 h-4/5 w-full rounded-4xl border border-cyan-300/25 bg-blue-500/10" />
+        <div className="absolute -right-3 -top-3 h-4/5 w-full rounded-4xl border border-blue-300/20 bg-violet-500/10" />
+        <div className="relative aspect-square overflow-hidden rounded-4xl border border-cyan-200/40 bg-slate-900 shadow-2xl">
           <Image
             src="/Profile Picture.png"
             alt="Portrait of Joriel Brian"
