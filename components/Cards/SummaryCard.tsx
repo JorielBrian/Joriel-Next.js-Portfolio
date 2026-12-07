@@ -63,9 +63,6 @@ const SummaryCard = () => {
         <h3 className="text-3xl font-bold tracking-tight sm:text-4xl xl:text-5xl">
           Hi, I&apos;m <span className="bg-linear-to-r from-cyan-300 to-blue-400 bg-clip-text text-transparent">Joriel Brian</span>
         </h3>
-        <p className="mt-3 text-lg font-medium text-slate-200 sm:text-xl">
-          Full Stack Developer
-        </p>
 
         <div className="mt-6 space-y-4">
           {loading ? (
